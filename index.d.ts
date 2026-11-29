@@ -71,7 +71,7 @@ isErrorWithCode(error, 'ERR_NOT_FOUND');
 //=> true
 ```
 */
-export function isErrorWithCode(
+export function isErrorWithCode<C extends string>(
   error: unknown,
-  code: string
-): error is Error & { readonly code: string };
+  code: C
+): error is Error & { readonly code: C };

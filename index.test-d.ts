@@ -30,9 +30,14 @@ expectType<ErrorWithCode>(errorWithData);
 // IsErrorWithCode type guard
 const unknown_: unknown = new notFoundError("test"); // eslint-disable-line new-cap
 if (isErrorWithCode(unknown_, "ERR_NOT_FOUND")) {
-  expectType<Error & { readonly code: string }>(unknown_);
-  expectType<string>(unknown_.code);
+  expectType<Error & { readonly code: "ERR_NOT_FOUND" }>(unknown_);
+  expectType<"ERR_NOT_FOUND">(unknown_.code);
   expectError(unknown_.toJSON());
+}
+
+declare const dynamicCode: string;
+if (isErrorWithCode(unknown_, dynamicCode)) {
+  expectType<string>(unknown_.code);
 }
 
 // With parent class
