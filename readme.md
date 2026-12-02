@@ -45,6 +45,8 @@ try {
 ### createErrorClass(name, code, options?)
 
 Returns a custom error class constructor.
+TypeScript preserves a literal error code on both the created error and its
+`toJSON()` result, enabling typed comparisons without assertions.
 
 #### name
 

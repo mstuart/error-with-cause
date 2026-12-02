@@ -7,17 +7,17 @@ import {
 } from "./index.js";
 
 const notFoundError = createErrorClass("NotFoundError", "ERR_NOT_FOUND");
-expectType<ErrorWithCodeConstructor>(notFoundError);
+expectType<ErrorWithCodeConstructor<"ERR_NOT_FOUND">>(notFoundError);
 
 const error = new notFoundError("not found"); // eslint-disable-line new-cap
-expectType<ErrorWithCode>(error);
-expectType<string>(error.code);
+expectType<ErrorWithCode<"ERR_NOT_FOUND">>(error);
+expectType<"ERR_NOT_FOUND">(error.code);
 expectType<string>(error.message);
 expectType<string>(error.name);
 
 const json = error.toJSON();
 expectType<string>(json.name);
-expectType<string>(json.code);
+expectType<"ERR_NOT_FOUND">(json.code);
 expectType<string>(json.message);
 
 // With options
@@ -25,7 +25,7 @@ const errorWithData = new notFoundError("not found", {
   cause: new Error("root"),
   data: { id: 1 },
 }); // eslint-disable-line new-cap
-expectType<ErrorWithCode>(errorWithData);
+expectType<ErrorWithCode<"ERR_NOT_FOUND">>(errorWithData);
 
 // IsErrorWithCode type guard
 const unknown_: unknown = new notFoundError("test"); // eslint-disable-line new-cap
@@ -36,6 +36,9 @@ if (isErrorWithCode(unknown_, "ERR_NOT_FOUND")) {
 }
 
 declare const dynamicCode: string;
+const DynamicError = createErrorClass("DynamicError", dynamicCode);
+expectType<ErrorWithCodeConstructor>(DynamicError);
+expectType<string>(new DynamicError("dynamic").code);
 if (isErrorWithCode(unknown_, dynamicCode)) {
   expectType<string>(unknown_.code);
 }
@@ -44,4 +47,4 @@ if (isErrorWithCode(unknown_, dynamicCode)) {
 const customParent = createErrorClass("ParentError", "ERR_PARENT", {
   parent: TypeError,
 });
-expectType<ErrorWithCodeConstructor>(customParent);
+expectType<ErrorWithCodeConstructor<"ERR_PARENT">>(customParent);
