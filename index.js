@@ -6,7 +6,7 @@ Create a custom error class with a specific name and error code.
 @param {string} name - Value assigned to `error.name`, shown in stack traces.
 @param {string} code - Stable machine-readable identifier assigned to `error.code`, for branching without matching on message text.
 @param {object} [options] - Options for the error class.
-@param {ErrorConstructor} [options.parent] - The parent error class to extend.
+@param {new (message: string, options?: {cause?: unknown}) => Error} [options.parent] - The parent error class to extend.
 @returns {(...arguments_: unknown[]) => unknown} A custom error class.
 */
 export function createErrorClass(name, code, options = {}) {

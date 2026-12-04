@@ -48,3 +48,14 @@ const customParent = createErrorClass("ParentError", "ERR_PARENT", {
   parent: TypeError,
 });
 expectType<ErrorWithCodeConstructor<"ERR_PARENT">>(customParent);
+
+class ParentError extends Error {
+  constructor(message: string, options?: { cause?: unknown }) {
+    super(message, options);
+  }
+}
+
+const CustomChild = createErrorClass("ChildError", "ERR_CHILD", {
+  parent: ParentError,
+});
+expectType<ErrorWithCode<"ERR_CHILD">>(new CustomChild("child"));
