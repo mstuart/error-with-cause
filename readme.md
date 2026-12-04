@@ -66,10 +66,11 @@ Type: `object`
 
 ##### parent
 
-Type: `ErrorConstructor`\
+Type: `new (message: string, options?: { cause?: unknown }) => Error`\
 Default: `Error`
 
-The parent error class to extend.
+The parent error class to extend, including custom `Error` subclasses that
+accept a message and optional cause options.
 
 ### isErrorWithCode(error, code)
 

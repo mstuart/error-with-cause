@@ -28,7 +28,10 @@ export interface CreateErrorClassOptions {
 
 	@default Error
 	*/
-  readonly parent?: ErrorConstructor;
+  readonly parent?: new (
+    message: string,
+    options?: { cause?: unknown }
+  ) => Error;
 }
 
 /**
