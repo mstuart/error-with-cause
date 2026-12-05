@@ -137,6 +137,24 @@ test("toJSON serializes non-Error cause directly", (t) => {
   t.is(json.cause, "string cause");
 });
 
+test("toJSON preserves defined falsy data and causes", (t) => {
+  const MyError = createErrorClass("MyError", "ERR_MY");
+
+  for (const value of [false, 0, "", null]) {
+    const error = new MyError("test", { cause: value, data: value });
+    const json = error.toJSON();
+    t.is(json.cause, value);
+    t.is(json.data, value);
+  }
+
+  const omitted = new MyError("test", {
+    cause: undefined,
+    data: undefined,
+  }).toJSON();
+  t.false(Object.hasOwn(omitted, "cause"));
+  t.false(Object.hasOwn(omitted, "data"));
+});
+
 // Custom parent tests
 
 test("custom parent class", (t) => {

@@ -47,6 +47,9 @@ try {
 Returns a custom error class constructor.
 TypeScript preserves a literal error code on both the created error and its
 `toJSON()` result, enabling typed comparisons without assertions.
+The serialized result retains defined `data` and non-Error `cause` values,
+including `false`, `0`, empty strings and `null`. Undefined optional values
+are omitted.
 
 #### name
 
