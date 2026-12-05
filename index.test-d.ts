@@ -1,10 +1,6 @@
 import { expectError, expectType } from "tsd";
-import {
-  createErrorClass,
-  type ErrorWithCode,
-  type ErrorWithCodeConstructor,
-  isErrorWithCode,
-} from "./index.js";
+import type { ErrorWithCode, ErrorWithCodeConstructor } from "./index.js";
+import { createErrorClass, isErrorWithCode } from "./index.js";
 
 const notFoundError = createErrorClass("NotFoundError", "ERR_NOT_FOUND");
 expectType<ErrorWithCodeConstructor<"ERR_NOT_FOUND">>(notFoundError);
