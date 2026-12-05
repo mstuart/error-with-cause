@@ -1,6 +1,6 @@
-export type ErrorWithCode = {
+export type ErrorWithCode<C extends string = string> = {
   readonly name: string;
-  readonly code: string;
+  readonly code: C;
   readonly message: string;
   readonly data?: unknown;
   readonly cause?: unknown;
@@ -9,7 +9,7 @@ export type ErrorWithCode = {
   toJSON: () => {
     // eslint-disable-line @typescript-eslint/naming-convention
     name: string;
-    code: string;
+    code: C;
     message: string;
     stack?: string;
     data?: unknown;
@@ -17,10 +17,10 @@ export type ErrorWithCode = {
   };
 } & Error;
 
-export type ErrorWithCodeConstructor = new (
+export type ErrorWithCodeConstructor<C extends string = string> = new (
   message: string,
   options?: { cause?: unknown; data?: unknown }
-) => ErrorWithCode;
+) => ErrorWithCode<C>;
 
 export interface CreateErrorClassOptions {
   /**
@@ -28,7 +28,10 @@ export interface CreateErrorClassOptions {
 
 	@default Error
 	*/
-  readonly parent?: ErrorConstructor;
+  readonly parent?: new (
+    message: string,
+    options?: { cause?: unknown }
+  ) => Error;
 }
 
 /**
@@ -47,11 +50,11 @@ const NotFoundError = createErrorClass('NotFoundError', 'ERR_NOT_FOUND');
 throw new NotFoundError('User not found', {data: {userId: 123}});
 ```
 */
-export function createErrorClass(
+export function createErrorClass<C extends string>(
   name: string,
-  code: string,
+  code: C,
   options?: CreateErrorClassOptions
-): ErrorWithCodeConstructor;
+): ErrorWithCodeConstructor<C>;
 
 /**
 Check if an error has a specific error code.
