@@ -14,13 +14,13 @@ export function createErrorClass(name, code, options = {}) {
 
   class CustomError extends Parent {
     constructor(message, errorOptions = {}) {
-      const { cause } = errorOptions;
+      const { cause, data } = errorOptions;
       super(message, cause === undefined ? undefined : { cause });
       this.name = name;
       this.code = code;
 
-      if (errorOptions.data !== undefined) {
-        this.data = errorOptions.data;
+      if (data !== undefined) {
+        this.data = data;
       }
 
       if (cause !== undefined) {

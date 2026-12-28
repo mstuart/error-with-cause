@@ -31,3 +31,17 @@ test("a getter-backed cause is read once and passed unchanged to the parent", (t
   t.is(parentCause, cause);
   t.is(error.cause, cause);
 });
+
+test("a getter-backed data property is read once", (t) => {
+  let reads = 0;
+  const CustomError = createErrorClass("CustomError", "ERR_CUSTOM");
+  const error = new CustomError("wrapper", {
+    get data() {
+      reads += 1;
+      return reads === 1 ? { value: "first" } : { value: "second" };
+    },
+  });
+
+  t.is(reads, 1);
+  t.deepEqual(error.data, { value: "first" });
+});
