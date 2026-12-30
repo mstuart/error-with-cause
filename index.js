@@ -36,13 +36,13 @@ export function createErrorClass(name, code, options = {}) {
         stack: this.stack,
       };
 
-      if (this.data !== undefined) {
-        json.data = this.data;
+      const { data, cause } = this;
+      if (data !== undefined) {
+        json.data = data;
       }
 
-      if (this.cause !== undefined) {
-        json.cause =
-          this.cause instanceof Error ? serialize(this.cause) : this.cause;
+      if (cause !== undefined) {
+        json.cause = cause instanceof Error ? serialize(cause) : cause;
       }
 
       return json;
