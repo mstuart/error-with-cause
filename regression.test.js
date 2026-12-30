@@ -45,3 +45,31 @@ test("a getter-backed data property is read once", (t) => {
   t.is(reads, 1);
   t.deepEqual(error.data, { value: "first" });
 });
+
+test("toJSON uses a single snapshot of accessor-backed cause and data", (t) => {
+  const CustomError = createErrorClass("CustomError", "ERR_CUSTOM");
+  const error = new CustomError("wrapper");
+  let causeReads = 0;
+  let dataReads = 0;
+  Object.defineProperties(error, {
+    cause: {
+      get() {
+        causeReads += 1;
+        return causeReads === 1 ? new Error("original cause") : undefined;
+      },
+    },
+    data: {
+      get() {
+        dataReads += 1;
+        return dataReads === 1 ? false : undefined;
+      },
+    },
+  });
+
+  const json = error.toJSON();
+
+  t.is(causeReads, 1);
+  t.is(dataReads, 1);
+  t.is(json.cause.message, "original cause");
+  t.is(json.data, false);
+});
